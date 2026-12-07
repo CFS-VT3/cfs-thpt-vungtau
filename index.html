@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confession THPT Vũng Tàu</title>
+  <style>
+    :root {
+      --bg-top: #f4f7fc;
+      --bg-bottom: #e8effa;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #52607a;
+      --navy: #1e3a8a;
+      --navy-hover: #172e6e;
+      --navy-accent: #2563eb;
+      --navy-soft: #eef3ff;
+      --border: #d8e2f3;
+      --input-bg: #f8faff;
+      --success-bg: #ecfdf5;
+      --success-text: #047857;
+      --danger-text: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 14%, rgba(37, 99, 235, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 86%, rgba(30, 58, 138, 0.09), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08);
+    }
+
+    .top-pill {
+      display: inline-block;
+      background: var(--navy-soft);
+      color: var(--navy);
+      border: 1px solid #d4e0fb;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #f1f5fc;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.25;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.22);
+    }
+
+    .mode-banner {
+      background: var(--navy-soft);
+      border-left: 4px solid var(--navy-accent);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .mode-banner strong {
+      color: var(--navy);
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--text-main);
+    }
+
+    .opt-tag {
+      font-weight: 500;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input[type="text"] {
+      padding: 12px 15px;
+    }
+
+    textarea {
+      min-height: 145px;
+      padding: 14px 15px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--navy-accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .mini-note {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #f3f7ff;
+      border: 1px dashed #c7d7f8;
+      color: var(--navy);
+      font-size: 12.5px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .file-box {
+      border: 1.5px dashed #b9cbf0;
+      border-radius: 14px;
+      background: var(--input-bg);
+      padding: 13px 15px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .file-box:hover {
+      border-color: var(--navy-accent);
+      background: var(--navy-soft);
+    }
+
+    input[type="file"] {
+      width: 100%;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .file-info {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--navy);
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .clear-file {
+      border: none;
+      background: #ffe4e6;
+      color: #be123c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      gap: 10px;
+    }
+
+    .char-count.warn {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .char-count.limit {
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    button.btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-accent) 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(30, 58, 138, 0.22);
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(30, 58, 138, 0.28);
+    }
+
+    button.btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .error-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      color: var(--danger-text);
+      font-size: 13.5px;
+      text-align: center;
+      display: none;
+    }
+
+    .success-card {
+      display: none;
+      text-align: center;
+      padding: 18px 10px 6px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .success-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 800;
+    }
+
+    .success-card h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      color: var(--navy);
+    }
+
+    .success-card p {
+      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: var(--navy-soft);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 18px; }
+      .tabs { gap: 5px; padding: 5px; }
+      .tab-btn { font-size: 12.5px; padding: 9px 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="formView">
+      <div class="header">
+        <span class="top-pill">Câu chuyện bạn muốn nói ra</span>
+        <h1>Confession THPT Vũng Tàu</h1>
+        <p class="sub">Chọn mục bạn cần gửi bên dưới. Thông tin được gửi gọn gàng về hệ thống quản lý.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Chọn chuyên mục">
+        <button type="button" class="tab-btn active" data-mode="confession">Confession</button>
+        <button type="button" class="tab-btn" data-mode="lost_found">Góc Tìm Đồ</button>
+        <button type="button" class="tab-btn" data-mode="media_support">Hỗ Trợ Truyền Thông</button>
+      </div>
+
+      <div id="modeBanner" class="mode-banner">
+        <strong>Confession:</strong> Chia sẻ tâm sự, lời nhắn nhủ hoặc câu chuyện của bạn.
+      </div>
+
+      <form id="cfsForm">
+        <div class="field">
+          <label id="nicknameLabel" for="nickname">Nickname (tên người gửi) <span class="opt-tag">(không bắt buộc)</span></label>
+          <input
+            type="text"
+            id="nickname"
+            maxlength="60"
+            placeholder="Ví dụ: Cậu bé góc sân trường, Ẩn danh..."
+          />
+        </div>
+
+        <div class="field">
+          <label id="recipientLabel" for="recipient">Gửi đến... <span class="opt-tag">(không bắt buộc)</span></label>
+          <input
+            type="text"
+            id="recipient"
+            maxlength="100"
+            placeholder="Ví dụ: Bạn nào đó lớp 11A..., Thầy cô tổ Vật lí..."
+          />
+        </div>
+
+        <div id="contactField" class="field" style="display: none;">
+          <label id="contactLabel" for="contact">Liên lạc</label>
+          <input
+            type="text"
+            id="contact"
+            maxlength="120"
+            placeholder="Ví dụ: Link Facebook / Instagram / SĐT / Zalo..."
+          />
+          <div id="lostFoundHint" class="mini-note">
+            Nếu bạn tìm thấy món đồ có thể liên lạc trực tiếp hoặc đăng cfs cho page nhé
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 0;">
+          <label id="messageLabel" for="message">Điều bạn muốn nói</label>
+          <textarea
+            id="message"
+            maxlength="1500"
+            placeholder="Viết điều bạn muốn chia sẻ tại đây..."
+            required
+          ></textarea>
+          <div class="meta-row">
+            <span id="privacyHint">Không bắt buộc nhập tên thật</span>
+            <span id="charCount" class="char-count">0 / 1500</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="attachmentLabel" for="attachment">Đính kèm ảnh/file <span class="opt-tag">(không bắt buộc, tối đa 5MB)</span></label>
+          <div class="file-box">
+            <input type="file" id="attachment" accept="image/*,.pdf,.doc,.docx,.txt,.zip" />
+            <div id="fileInfo" class="file-info">
+              <span id="fileNameText"></span>
+              <button type="button" id="clearFileBtn" class="clear-file">Gỡ file</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary">Gửi confession</button>
+        <div id="errorBox" class="error-box"></div>
+      </form>
+    </div>
+
+    <div id="successView" class="success-card">
+      <div class="success-icon">✓</div>
+      <h2 id="successTitle">Đã gửi thành công</h2>
+      <p id="successDesc">Thông tin của bạn đã được ghi nhận vào hệ thống.</p>
+      <button type="button" id="sendAgainBtn" class="btn-ghost">Gửi thêm nội dung khác</button>
+    </div>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzu9qyIq0Qpex64_iTh83eAK9i8if4s7tZ7uBFZwiW8ELfWFJEeANHyLGiQA-lJ7IVEyg/exec";
+    const MAX_CHARS = 1500;
+    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5MB
+
+    const MODES = {
+      confession: {
+        baseNote: "",
+        showContact: false,
+        banner: "<strong>Confession:</strong> Chia sẻ tâm sự, lời nhắn nhủ hoặc câu chuyện của bạn.",
+        nicknameLabel: 'Nickname (tên người gửi) <span class="opt-tag">(không bắt buộc)</span>',
+        recipientLabel: 'Gửi đến... <span class="opt-tag">(không bắt buộc)</span>',
+        recipientPlaceholder: "Ví dụ: Bạn nào đó lớp 11A..., Thầy cô tổ Vật lí...",
+        contactLabel: "Liên lạc",
+        messageLabel: "Điều bạn muốn nói",
+        messagePlaceholder: "Viết điều bạn muốn chia sẻ tại đây...",
+        privacyHint: "Không bắt buộc nhập tên thật",
+        attachmentLabel: 'Đính kèm ảnh/file <span class="opt-tag">(không bắt buộc, tối đa 5MB)</span>',
+        submitText: "Gửi confession",
+        successTitle: "Đã gửi confession thành công",
+        successDesc: "Câu chuyện của bạn đã được ghi nhận vào hệ thống của Confession THPT Vũng Tàu."
+      },
+      lost_found: {
+        baseNote: "Tìm Đồ",
+        showContact: true,
+        banner: "<strong>Góc Tìm Đồ:</strong> Báo mất đồ hoặc đăng thông tin đồ nhặt được (ghi rõ đặc điểm, khu vực, thời gian).",
+        nicknameLabel: "Nickname (tên người gửi)",
+        recipientLabel: "Khu vực / Đối tượng liên hệ",
+        recipientPlaceholder: "Ví dụ: Khu vực sân thể chất, Cổng trường, Khối 10...",
+        contactLabel: "Liên lạc",
+        messageLabel: "Mô tả món đồ / Thông tin tìm đồ",
+        messagePlaceholder: "Mô tả món đồ (màu sắc, loại đồ, thời gian mất/nhặt, chi tiết nhận diện)...",
+        privacyHint: "Ghi rõ chi tiết để dễ tìm thấy",
+        attachmentLabel: "Đính kèm ảnh/file (tối đa 5MB)",
+        submitText: "Gửi thông tin tìm đồ",
+        successTitle: "Đã gửi thông tin Góc Tìm Đồ",
+        successDesc: "Thông tin tìm đồ và mục liên lạc đã được lưu vào phần ghi chú (cột H)."
+      },
+      media_support: {
+        baseNote: "Htro TT",
+        showContact: false,
+        banner: "<strong>Hỗ Trợ Truyền Thông:</strong> Gửi yêu cầu hỗ trợ truyền thông, đăng tin sự kiện, CLB hoặc bài viết.",
+        nicknameLabel: "Nickname (tên người gửi)",
+        recipientLabel: "Ban / Nhóm / Sự kiện liên quan",
+        recipientPlaceholder: "Ví dụ: Ban Truyền thông, CLB Văn nghệ, Sự kiện ngoại khóa...",
+        contactLabel: "Liên lạc",
+        messageLabel: "Nội dung cần hỗ trợ truyền thông",
+        messagePlaceholder: "Nêu rõ nội dung cần hỗ trợ, thời gian sự kiện, yêu cầu bài đăng hoặc poster...",
+        privacyHint: "Cung cấp đủ thông tin để được hỗ trợ nhanh",
+        attachmentLabel: "Đính kèm ảnh/file (tối đa 5MB)",
+        submitText: "Gửi hỗ trợ truyền thông",
+        successTitle: "Đã gửi yêu cầu Hỗ Trợ Truyền Thông",
+        successDesc: "Yêu cầu của bạn đã được lưu kèm ghi chú 'Htro TT' ở cột H."
+      }
+    };
+
+    let currentMode = "confession";
+
+    const formView = document.getElementById("formView");
+    const successView = document.getElementById("successView");
+    const form = document.getElementById("cfsForm");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const modeBanner = document.getElementById("modeBanner");
+    const nicknameLabel = document.getElementById("nicknameLabel");
+    const nicknameInput = document.getElementById("nickname");
+    const recipientLabel = document.getElementById("recipientLabel");
+    const recipientInput = document.getElementById("recipient");
+    const contactField = document.getElementById("contactField");
+    const contactLabel = document.getElementById("contactLabel");
+    const contactInput = document.getElementById("contact");
+    const lostFoundHint = document.getElementById("lostFoundHint");
+    const messageLabel = document.getElementById("messageLabel");
+    const messageInput = document.getElementById("message");
+    const privacyHint = document.getElementById("privacyHint");
+    const attachmentLabel = document.getElementById("attachmentLabel");
+    const fileInput = document.getElementById("attachment");
+    const fileInfo = document.getElementById("fileInfo");
+    const fileNameText = document.getElementById("fileNameText");
+    const clearFileBtn = document.getElementById("clearFileBtn");
+    const charCount = document.getElementById("charCount");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorBox = document.getElementById("errorBox");
+    const successTitle = document.getElementById("successTitle");
+    const successDesc = document.getElementById("successDesc");
+    const sendAgainBtn = document.getElementById("sendAgainBtn");
+
+    function buildNote(modeKey, contactValue) {
+      const cfg = MODES[modeKey];
+      if (!cfg) return "";
+      if (modeKey === "lost_found") {
+        return contactValue ? `Tìm Đồ | Liên lạc: ${contactValue}` : "Tìm Đồ";
+      }
+      return cfg.baseNote;
+    }
+
+    function applyMode(modeKey) {
+      currentMode = MODES[modeKey] ? modeKey : "confession";
+      const cfg = MODES[currentMode];
+
+      tabButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === currentMode);
+      });
+
+      modeBanner.innerHTML = cfg.banner;
+      nicknameLabel.innerHTML = cfg.nicknameLabel;
+      recipientLabel.innerHTML = cfg.recipientLabel;
+      recipientInput.placeholder = cfg.recipientPlaceholder;
+      contactLabel.innerHTML = cfg.contactLabel;
+      contactField.style.display = cfg.showContact ? "block" : "none";
+      lostFoundHint.style.display = cfg.showContact ? "block" : "none";
+      messageLabel.textContent = cfg.messageLabel;
+      messageInput.placeholder = cfg.messagePlaceholder;
+      privacyHint.textContent = cfg.privacyHint;
+      attachmentLabel.innerHTML = cfg.attachmentLabel;
+      if (!submitBtn.disabled) {
+        submitBtn.textContent = cfg.submitText;
+      }
+      hideError();
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyMode(btn.dataset.mode));
+    });
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    }
+
+    function hideError() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+
+    function updateCharCounter() {
+      const len = messageInput.value.length;
+      charCount.textContent = `${len} / ${MAX_CHARS}`;
+      charCount.classList.remove("warn", "limit");
+      if (len >= MAX_CHARS) {
+        charCount.classList.add("limit");
+      } else if (len >= MAX_CHARS * 0.85) {
+        charCount.classList.add("warn");
+      }
+    }
+
+    function resetFileState() {
+      fileInput.value = "";
+      fileNameText.textContent = "";
+      fileInfo.style.display = "none";
+    }
+
+    messageInput.addEventListener("input", updateCharCounter);
+
+    fileInput.addEventListener("change", () => {
+      hideError();
+      const file = fileInput.files[0];
+      if (!file) {
+        resetFileState();
+        return;
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        resetFileState();
+        showError("File đính kèm vượt quá giới hạn 5MB. Bạn vui lòng chọn file nhỏ hơn nhé.");
+        return;
+      }
+      const sizeKB = (file.size / 1024).toFixed(0);
+      fileNameText.textContent = `${file.name} (${sizeKB} KB)`;
+      fileInfo.style.display = "flex";
+    });
+
+    clearFileBtn.addEventListener("click", () => {
+      hideError();
+      resetFileState();
+    });
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : "";
+          resolve({
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            base64
+          });
+        };
+        reader.onerror = () => reject(new Error("Không đọc được file đính kèm."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const cfg = MODES[currentMode];
+      const nickname = nicknameInput.value.trim();
+      const recipient = recipientInput.value.trim();
+      const contact = contactInput.value.trim();
+      const message = messageInput.value.trim();
+      const file = fileInput.files[0] || null;
+
+      if (!message) {
+        showError("Bạn chưa nhập nội dung chính.");
+        return;
+      }
+
+      if (file && file.size > MAX_FILE_BYTES) {
+        showError("File đính kèm vượt quá giới hạn 5MB.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = file ? "Đang tải lên và gửi..." : "Đang gửi...";
+
+      try {
+        let filePayload = null;
+        if (file) {
+          filePayload = await readFileAsBase64(file);
+        }
+
+        const note = buildNote(currentMode, contact);
+
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: currentMode,
+            note,
+            contact,
+            nickname,
+            recipient,
+            message,
+            file: filePayload
+          })
+        });
+
+        form.reset();
+        resetFileState();
+        updateCharCounter();
+        successTitle.textContent = cfg.successTitle;
+        successDesc.textContent = cfg.successDesc;
+        formView.style.display = "none";
+        successView.style.display = "block";
+      } catch (err) {
+        showError("Không gửi được lúc này. Bạn kiểm tra lại kết nối hoặc link Web App nhé.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = MODES[currentMode].submitText;
+      }
+    });
+
+    sendAgainBtn.addEventListener("click", () => {
+      successView.style.display = "none";
+      formView.style.display = "block";
+      messageInput.focus();
+    });
+
+    applyMode("confession");
+  </script>
+</body>
+</html>
